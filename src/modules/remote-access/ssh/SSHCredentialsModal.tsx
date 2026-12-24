@@ -43,7 +43,11 @@ export const SSHCredentialsModal = ({ open, onOpenChange, peer }: Props) => {
       : "root",
   );
 
-  const initialPort = usesStandardSSHPort(peer.version) ? "22" : "44338";
+  // NetBird's SSH server listens on this port on every client that has it,
+  // and management lets peers reach it whenever they may use SSH on this peer.
+  // Port 22 only reaches the server through a redirect on the peer, which a
+  // peer that runs its own SSH server on 22 does not want.
+  const initialPort = usesStandardSSHPort(peer.version) ? "22022" : "44338";
   const [port, setPort] = useState(initialPort);
   const [ipVersion, setIpVersion] = useState<IPVersion>("4");
 
